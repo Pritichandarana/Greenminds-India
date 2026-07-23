@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { Phone, Instagram, MessageCircle, Facebook, Linkedin } from "lucide-react";
+import { subscribeNewsletterAction } from "@/lib/actions/public";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -13,6 +14,10 @@ if (typeof window !== "undefined") {
 export default function ContactBanner() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
+  const [subscribeState, setSubscribeState] = useState<{
+    kind: "idle" | "pending" | "success" | "error";
+    message: string;
+  }>({ kind: "idle", message: "" });
 
   const socialLinks = [
     { icon: <Phone size={16} />, href: "tel:+917383918294", label: "Phone" },
@@ -22,10 +27,33 @@ export default function ContactBanner() {
     { icon: <Linkedin size={16} />, href: "https://linkedin.com", label: "LinkedIn" }
   ];
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert(`Subscribed successfully with: ${email}`);
-    setEmail("");
+    if (subscribeState.kind === "pending") return;
+    setSubscribeState({ kind: "pending", message: "" });
+    try {
+      const formData = new FormData();
+      formData.set("email", email);
+      formData.set("source", "homepage");
+      const result = await subscribeNewsletterAction(null, formData);
+      if (result.ok) {
+        setSubscribeState({
+          kind: "success",
+          message: "Subscription confirmed. Welcome aboard!"
+        });
+        setEmail("");
+      } else {
+        setSubscribeState({
+          kind: "error",
+          message: result.message ?? "Could not subscribe. Please try again."
+        });
+      }
+    } catch {
+      setSubscribeState({
+        kind: "error",
+        message: "Could not subscribe. Please try again."
+      });
+    }
   };
 
   useGSAP(() => {
@@ -177,10 +205,21 @@ export default function ContactBanner() {
                     boxSizing: "border-box"
                   }}
                   className="subscribe-btn"
+                  disabled={subscribeState.kind === "pending"}
                 >
-                  Subscribe
+                  {subscribeState.kind === "pending" ? "Subscribing..." : "Subscribe"}
                   <span>»»</span>
                 </button>
+                {subscribeState.kind === "success" && (
+                  <p role="status" style={{ fontSize: "13px", fontWeight: 650, color: "var(--color-secondary)", margin: 0, textAlign: "center" }}>
+                    {subscribeState.message}
+                  </p>
+                )}
+                {subscribeState.kind === "error" && (
+                  <p role="alert" style={{ fontSize: "13px", fontWeight: 650, color: "#dc2626", margin: 0, textAlign: "center" }}>
+                    {subscribeState.message}
+                  </p>
+                )}
               </form>
 
               <p
