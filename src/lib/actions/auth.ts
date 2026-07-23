@@ -20,79 +20,122 @@ export async function loginAction(
   _prev: ActionResult | null,
   formData: FormData
 ): Promise<ActionResult> {
-  const parsed = loginSchema.safeParse({
-    email: formData.get("email"),
-    password: formData.get("password"),
-  });
-  if (!parsed.success) {
-    return { ok: false, fieldErrors: zodFieldErrors(parsed.error) };
-  }
-  const { email, password } = parsed.data;
-  const genericError: ActionResult = {
-    ok: false,
-    message: "Invalid email or password.",
-  };
+  try {
+    console.log("[AUTH_DIAGNOSTIC] loginAction initiated.");
+    console.log("[AUTH_DIAGNOSTIC] DATABASE_URL exists:", Boolean(process.env.DATABASE_URL));
+    console.log("[AUTH_DIAGNOSTIC] AUTH_SECRET exists:", Boolean(process.env.AUTH_SECRET));
 
-  if (isRateLimited(`login:${email}`, 10, 15 * 60 * 1000)) {
-    return {
-      ok: false,
-      message: "Too many login attempts. Please wait a few minutes and try again.",
-    };
-  }
-
-  const user = await db.adminUser.findUnique({ where: { email } });
-  if (!user) {
-    // Constant-ish time: still run a hash comparison so missing users
-    // are not distinguishable by response time.
-    await verifyPassword(password, "$2a$12$C6UzMDM.H6dfI/f/IKcEeO7ZBpDLheGnPmEDCS8SLC1P0oCRSUieG");
-    return genericError;
-  }
-
-  if (user.lockedUntil && user.lockedUntil.getTime() > Date.now()) {
-    return {
-      ok: false,
-      message: "Too many failed attempts. This account is temporarily locked — try again later.",
-    };
-  }
-
-  const valid = await verifyPassword(password, user.passwordHash);
-  if (!valid) {
-    const failedAttempts = user.failedAttempts + 1;
-    const lock = failedAttempts >= MAX_FAILED_ATTEMPTS;
-    await db.adminUser.update({
-      where: { id: user.id },
-      data: {
-        failedAttempts: lock ? 0 : failedAttempts,
-        lockedUntil: lock ? new Date(Date.now() + LOCK_MINUTES * 60 * 1000) : null,
-      },
+    const parsed = loginSchema.safeParse({
+      email: formData.get("email"),
+      password: formData.get("password"),
     });
-    if (lock) {
-      await audit({
-        actorId: user.id,
-        actorName: user.name,
-        action: "LOGIN_LOCKED",
-        entity: "AdminUser",
-        entityId: user.id,
-        detail: `Account locked for ${LOCK_MINUTES} minutes after repeated failures`,
-      });
+    if (!parsed.success) {
+      return { ok: false, fieldErrors: zodFieldErrors(parsed.error) };
     }
-    return genericError;
-  }
+    const { email, password } = parsed.data;
+    const genericError: ActionResult = {
+      ok: false,
+      message: "Invalid email or password.",
+    };
 
-  await db.adminUser.update({
-    where: { id: user.id },
-    data: { failedAttempts: 0, lockedUntil: null },
-  });
-  await pruneExpiredSessions();
-  await createSession(user.id);
-  await audit({
-    actorId: user.id,
-    actorName: user.name,
-    action: "LOGIN",
-    entity: "AdminUser",
-    entityId: user.id,
-  });
-  redirect("/admin");
+    if (isRateLimited(`login:${email}`, 10, 15 * 60 * 1000)) {
+      return {
+        ok: false,
+        message: "Too many login attempts. Please wait a few minutes and try again.",
+      };
+    }
+
+    let user;
+    try {
+      user = await db.adminUser.findUnique({ where: { email } });
+      console.log("[AUTH_DIAGNOSTIC] Prisma AdminUser query executed. Admin user found:", Boolean(user));
+    } catch (dbErr: any) {
+      console.error("[AUTH_DIAGNOSTIC] Database connection / query error during AdminUser lookup:", dbErr.message);
+      return {
+        ok: false,
+        message: "Unable to sign in right now. Please try again.",
+      };
+    }
+
+    if (!user) {
+      await verifyPassword(password, "$2a$12$C6UzMDM.H6dfI/f/IKcEeO7ZBpDLheGnPmEDCS8SLC1P0oCRSUieG").catch(() => undefined);
+      return genericError;
+    }
+
+    if (user.lockedUntil && user.lockedUntil.getTime() > Date.now()) {
+      return {
+        ok: false,
+        message: "Too many failed attempts. This account is temporarily locked — try again later.",
+      };
+    }
+
+    const valid = await verifyPassword(password, user.passwordHash);
+    console.log("[AUTH_DIAGNOSTIC] Password verification executed. Result:", valid);
+    if (!valid) {
+      const failedAttempts = user.failedAttempts + 1;
+      const lock = failedAttempts >= MAX_FAILED_ATTEMPTS;
+      await db.adminUser
+        .update({
+          where: { id: user.id },
+          data: {
+            failedAttempts: lock ? 0 : failedAttempts,
+            lockedUntil: lock ? new Date(Date.now() + LOCK_MINUTES * 60 * 1000) : null,
+          },
+        })
+        .catch((err) => console.error("[AUTH_DIAGNOSTIC] Failed to update failedAttempts:", err.message));
+
+      if (lock) {
+        await audit({
+          actorId: user.id,
+          actorName: user.name,
+          action: "LOGIN_LOCKED",
+          entity: "AdminUser",
+          entityId: user.id,
+          detail: `Account locked for ${LOCK_MINUTES} minutes after repeated failures`,
+        }).catch((err) => console.error("[AUTH_DIAGNOSTIC] Failed to audit lock:", err.message));
+      }
+      return genericError;
+    }
+
+    await db.adminUser
+      .update({
+        where: { id: user.id },
+        data: { failedAttempts: 0, lockedUntil: null },
+      })
+      .catch((err) => console.error("[AUTH_DIAGNOSTIC] Failed to reset failedAttempts:", err.message));
+
+    await pruneExpiredSessions().catch(() => undefined);
+
+    try {
+      await createSession(user.id);
+      console.log("[AUTH_DIAGNOSTIC] Session creation succeeded.");
+    } catch (sessionErr: any) {
+      console.error("[AUTH_DIAGNOSTIC] Session creation failed:", sessionErr.message);
+      return {
+        ok: false,
+        message: "Unable to sign in right now. Please try again.",
+      };
+    }
+
+    await audit({
+      actorId: user.id,
+      actorName: user.name,
+      action: "LOGIN",
+      entity: "AdminUser",
+      entityId: user.id,
+    }).catch((err) => console.error("[AUTH_DIAGNOSTIC] Audit log failed:", err.message));
+
+    redirect("/admin");
+  } catch (error: any) {
+    if (error?.message === "NEXT_REDIRECT" || error?.digest?.startsWith("NEXT_REDIRECT")) {
+      throw error;
+    }
+    console.error("[AUTH_ERROR] Unhandled exception in loginAction:", error);
+    return {
+      ok: false,
+      message: "Unable to sign in right now. Please try again.",
+    };
+  }
 }
 
 export async function logoutAction(): Promise<void> {
