@@ -10,6 +10,7 @@ import {
   Users, Zap, Globe, ShieldCheck, ChevronRight, Send,
   Layers, TrendingUp, Building2, Leaf, Award, FileText, Star
 } from "lucide-react";
+import { submitEnquiryAction } from "@/lib/actions/public";
 
 export default function ContactPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -21,14 +22,51 @@ export default function ContactPage() {
     industry: "", service: "", companySize: "", mode: "", message: ""
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+    setSubmitting(true);
+    setServerError("");
+
+    const fd = new FormData();
+    fd.append("name", formData.fullName);
+    fd.append("email", formData.email);
+    if (formData.phone) fd.append("phone", formData.phone);
+    if (formData.company) fd.append("company", formData.company);
+
+    const subjectParts = [formData.service, formData.industry].filter(Boolean);
+    if (subjectParts.length > 0) {
+      fd.append("subject", subjectParts.join(" | "));
+    }
+
+    const messageParts = [
+      formData.message,
+      formData.companySize ? `Company Size: ${formData.companySize}` : null,
+      formData.mode ? `Preferred Mode: ${formData.mode}` : null
+    ].filter(Boolean);
+
+    fd.append("message", messageParts.join("\n") || "Request Consultation");
+    fd.append("sourcePage", "/contact");
+
+    try {
+      const res = await submitEnquiryAction(null, fd);
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        setServerError(res.message || "Failed to submit. Please check fields.");
+      }
+    } catch {
+      setServerError("An error occurred. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const offices = [
@@ -256,8 +294,13 @@ export default function ContactPage() {
                     <label>Tell Us About Your Requirement</label>
                     <textarea name="message" rows={4} value={formData.message} onChange={handleChange} placeholder="Describe your compliance challenges, specific certifications needed, or any regulatory deadlines..." />
                   </div>
-                  <button type="submit" className="form-submit-btn">
-                    Request Consultation <Send size={15} />
+                  {serverError && (
+                    <p style={{ color: "#dc2626", fontSize: "14px", fontWeight: 600, margin: "10px 0" }}>
+                      {serverError}
+                    </p>
+                  )}
+                  <button type="submit" className="form-submit-btn" disabled={submitting}>
+                    {submitting ? "Submitting..." : "Request Consultation"} <Send size={15} />
                   </button>
                   <p className="form-privacy-note">
                     🔒 Your information is secure and will never be shared with third parties. By submitting, you agree to our privacy policy. We typically respond within 24 business hours.
@@ -528,10 +571,10 @@ export default function ContactPage() {
           <div className="fca-particles">
             {Array.from({ length: 24 }).map((_, i) => (
               <div key={i} className="fca-particle" style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 4}s`,
-                animationDuration: `${3 + Math.random() * 3}s`
+                left: `${(i * 17 + 5) % 100}%`,
+                top: `${(i * 29 + 11) % 100}%`,
+                animationDelay: `${(i * 0.3) % 4}s`,
+                animationDuration: `${3 + ((i * 0.5) % 3)}s`
               }} />
             ))}
           </div>
