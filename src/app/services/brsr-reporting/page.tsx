@@ -7,6 +7,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import BentoShowcase from "../../../components/BentoShowcase";
 import RegulationsShowcase from "../../../components/RegulationsShowcase";
+import ServiceCTA from "../../../components/ServiceCTA";
 import { 
   BarChart3, 
   Database, 
@@ -377,47 +378,7 @@ export default function ServicePage() {
           </div>
         </section>
 
-        {/* SECTION 5: BENEFITS */}
-        <section className="section-benefits">
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">BUSINESS IMPACT</span>
-              <h2 className="section-heading">Strategic Commercial Advantages</h2>
-            </div>
-            <div className="benefits-layout-grid">
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>SEBI Listing Protection</h4>
-                <p>Ensure full compliance with SEBI sustainability guidelines, avoiding penalties and warnings.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Attract ESG Funds</h4>
-                <p>Clean disclosures raise your ranking on ESG indexes, attracting institutional investors.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Audit-Ready Logs</h4>
-                <p>We document all worksheets, conversion factor sheets, and source data for smooth audits.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Water Intensity Cuts</h4>
-                <p>Detailed water tracing helps identify conservation options and recycle water.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Supply Chain Security</h4>
-                <p>Help listed buyers complete their supply audits, protecting your contracts.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Governance Alignment</h4>
-                <p>Standardize ethics policies and labor codes to reduce corporate risk profiles.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+
 
         {/* SECTION 6: INDUSTRIES CAROUSEL */}
         <section className="section-industries">
@@ -458,43 +419,7 @@ export default function ServicePage() {
 
         <RegulationsShowcase />
 
-        {/* SECTION 8: WHY US (COMPARISON) */}
-        <section className="section-comparison">
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">CREDIBILITY MATRIX</span>
-              <h2 className="section-heading">Green Minds vs Traditional Agencies</h2>
-            </div>
-            <div className="comparison-table-wrapper">
-              <table className="comparison-styled-table">
-                <thead>
-                  <tr>
-                    <th>Advisory Parameters</th>
-                    <th>Green Minds India</th>
-                    <th>Traditional Consultancies</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Engineering and Audit Foundations</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Provide full calculation data models that verifiers can directly audit</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Provide simple text summaries without background worksheets</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Dossier Verification Trails</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Collect actual primary utility data from key supply chain vendors</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Use crude sector averages for value chain assessments</td>
-                  </tr>
-                  <tr>
-                    <td><strong>External Verification Support</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Liaison support throughout the entire external assurance process</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Deliver report copy and exit contract before audits begin</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+
 
         {/* SECTION 9: FAQS */}
         <section className="section-faqs">
@@ -546,19 +471,13 @@ export default function ServicePage() {
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <section className="final-cinematic-cta">
-          <div className="container" style={{ position: "relative", zIndex: 10, maxWidth: "900px", textAlign: "center" }}>
-            <span className="section-label-glow">SECURE COMPLIANCE</span>
-            <h2 className="cta-headline">Fulfill SEBI BRSR Mandates with Audit-Ready ESG Data</h2>
-            <p className="cta-support-p">Let Green Minds India compile your disclosures, audit supplier nodes, and secure BRSR Core assurance.</p>
-            <div className="cta-buttons-row">
-              <Link href="/contact" className="btn-primary-glow">File Your BRSR Report</Link>
-              <a href="#" className="btn-secondary-outline white-btn"><Download size={16} style={{ marginRight: "8px" }} /> Download Advisory Guide</a>
-            </div>
-          </div>
-          <div className="cta-bg-gradient" />
-        </section>
+        {/* FINAL CTA WITH LEAD FORM */}
+        <ServiceCTA
+          serviceName="BRSR Reporting"
+          label="SECURE COMPLIANCE"
+          title="Fulfill SEBI BRSR Mandates with Audit-Ready ESG Data"
+          description="Let Green Minds India compile your disclosures, audit supplier nodes, and secure BRSR Core assurance."
+        />
 
       </main>
 

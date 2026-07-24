@@ -7,6 +7,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import BentoShowcase from "../../../components/BentoShowcase";
 import RegulationsShowcase from "../../../components/RegulationsShowcase";
+import ServiceCTA from "../../../components/ServiceCTA";
 import { 
   BarChart3, 
   Database, 
@@ -518,60 +519,7 @@ export default function CarbonFootprintPage() {
           </div>
         </section>
 
-        {/* SECTION 5: BUSINESS BENEFITS */}
-        <section className="section-benefits">
-          <div className="container">
-            
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">BUSINESS IMPACT</span>
-              <h2 className="section-heading">Strategic Commercial Advantages</h2>
-              <p style={{ maxWidth: "600px", margin: "16px auto 0", color: "var(--color-muted-text)" }}>
-                Measuring carbon footprint unlocks direct cost reductions, market protection, and financial credits.
-              </p>
-            </div>
 
-            <div className="benefits-layout-grid">
-              
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Qualify for Global Export Trades</h4>
-                <p>Establish embedded emissions reports required to secure customs clearances at European ports, protecting contracts from CBAM tariffs.</p>
-              </div>
-
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Reduce Industrial Energy Costs</h4>
-                <p>Mapping energy hotspots pinpoints inefficiencies in heating, ventilation, and combustion, saving up to 15% on utility bills.</p>
-              </div>
-
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Secure Lower-Cost ESG Capital</h4>
-                <p>Verified carbon accounts allow enterprises to qualify for green loans and sustainability-linked financing with discount rates.</p>
-              </div>
-
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Fulfill Mandatory BRSR Checks</h4>
-                <p>Satisfy SEBI disclosure mandates for listed companies and supplier vendor compliance guidelines for supply chains.</p>
-              </div>
-
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Boost EcoVadis & ESG Rankings</h4>
-                <p>Deliver verified carbon data matching GRI, CDP, and EcoVadis guidelines, raising rating medals from bronze to gold.</p>
-              </div>
-
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Mitigate Supply Chain Risk</h4>
-                <p>Understand downstream carbon boundaries to shield your organization from future regulatory boundary tax adjustments.</p>
-              </div>
-
-            </div>
-
-          </div>
-        </section>
 
         {/* SECTION 6: INDUSTRIES WE HELP */}
         <section className="section-industries">
@@ -635,59 +583,7 @@ export default function CarbonFootprintPage() {
 
         <RegulationsShowcase title={<>Aligned with <span className="gradient-heading">Global Carbon Accreditations</span></>} />
 
-        {/* SECTION 8: WHY CHOOSE GREEN MINDS (COMPARISON) */}
-        <section className="section-comparison">
-          <div className="container">
-            
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">CREDIBILITY MATRIX</span>
-              <h2 className="section-heading">Green Minds vs Traditional Consultancies</h2>
-              <p style={{ maxWidth: "600px", margin: "16px auto 0", color: "var(--color-muted-text)" }}>
-                Why industrial leaders choose Green Minds to navigate carbon compliance.
-              </p>
-            </div>
 
-            <div className="comparison-table-wrapper">
-              <table className="comparison-styled-table">
-                <thead>
-                  <tr>
-                    <th>Auditing Feature</th>
-                    <th>Green Minds India</th>
-                    <th>Traditional Agencies</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Direct Engineering Inspections</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Direct stack & ETP adequacy studies by certified environmental engineers</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Rely on online questionnaires and generic estimates</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Scope 3 Upstream Mapping</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Primary supplier energy data collected via secure web forms</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Rely on crude top-down spend-based estimations</td>
-                  </tr>
-                  <tr>
-                    <td><strong>ISO 14064 Audit Trails</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Fully document activity logs, source factors, and calculation sheets</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Provide static PDF reports without background spreadsheets</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Liaison Support</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> End-to-end support throughout external verification checks</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Exit contract before validation audits begin</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Net-Zero Abatement Curve</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Financial analysis curves for each reduction action</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Generic suggestions (e.g. "Install LED lights")</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-          </div>
-        </section>
 
         {/* SECTION 9: FAQS */}
         <section className="section-faqs">
@@ -796,26 +692,13 @@ export default function CarbonFootprintPage() {
           </div>
         </section>
 
-        {/* FINAL CINEMATIC CTA */}
-        <section className="final-cinematic-cta">
-          <div className="container" style={{ position: "relative", zIndex: 10, maxWidth: "900px", textAlign: "center" }}>
-            <span className="section-label-glow">SECURE COMPLIANCE</span>
-            <h2 className="cta-headline">Start Building a Low-Carbon Future Today</h2>
-            <p className="cta-support-p">
-              Let Green Minds India help your enterprise compute carbon boundary inventories, satisfy external validation audits, and turn compliance tasks into competitive commercial advantages.
-            </p>
-
-            <div className="cta-buttons-row">
-              <Link href="/contact" className="btn-primary-glow">
-                Schedule Your Carbon Assessment
-              </Link>
-              <a href="#" className="btn-secondary-outline white-btn">
-                <Download size={16} style={{ marginRight: "8px" }} /> Download Compliance Checklist
-              </a>
-            </div>
-          </div>
-          <div className="cta-bg-gradient" />
-        </section>
+        {/* FINAL CINEMATIC CTA WITH LEAD FORM */}
+        <ServiceCTA
+          serviceName="Carbon Footprint Assessment"
+          label="SECURE COMPLIANCE"
+          title="Start Building a Low-Carbon Future Today"
+          description="Let Green Minds India help your enterprise compute carbon boundary inventories, satisfy external validation audits, and turn compliance tasks into competitive commercial advantages."
+        />
 
       </main>
 

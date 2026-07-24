@@ -7,6 +7,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import BentoShowcase from "../../../components/BentoShowcase";
 import RegulationsShowcase from "../../../components/RegulationsShowcase";
+import ServiceCTA from "../../../components/ServiceCTA";
 import { 
   BarChart3, 
   Database, 
@@ -377,47 +378,7 @@ export default function ServicePage() {
           </div>
         </section>
 
-        {/* SECTION 5: BENEFITS */}
-        <section className="section-benefits">
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">BUSINESS IMPACT</span>
-              <h2 className="section-heading">Strategic Commercial Advantages</h2>
-            </div>
-            <div className="benefits-layout-grid">
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Secure Premium Capital</h4>
-                <p>Qualify for sustainability-linked corporate loans and green bonds at discounted interest rates.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Satisfy Client Audits</h4>
-                <p>Retain key international buyer contracts by presenting verified GRI/SASB sustainability dossiers.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Mitigate Board Risks</h4>
-                <p>Identify and address hidden governance, supply chain, and labor liabilities before they turn into public crises.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>SEBI BRSR Compliance</h4>
-                <p>Fulfill mandatory BRSR filing guidelines for listed Indian entities and upstream suppliers.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Boost Brand Reputation</h4>
-                <p>Position your organization as a sustainability leader, attracting top tier talent and buyer respect.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Operational Savings</h4>
-                <p>Standardizing environmental tracking cuts raw material waste, water usage, and fuel overheads.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+
 
         {/* SECTION 6: INDUSTRIES CAROUSEL */}
         <section className="section-industries">
@@ -458,43 +419,7 @@ export default function ServicePage() {
 
         <RegulationsShowcase />
 
-        {/* SECTION 8: WHY US (COMPARISON) */}
-        <section className="section-comparison">
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">CREDIBILITY MATRIX</span>
-              <h2 className="section-heading">Green Minds vs Traditional Agencies</h2>
-            </div>
-            <div className="comparison-table-wrapper">
-              <table className="comparison-styled-table">
-                <thead>
-                  <tr>
-                    <th>Advisory Parameters</th>
-                    <th>Green Minds India</th>
-                    <th>Traditional Consultancies</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Engineering and Audit Foundations</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Materiality matrices based on direct engineering data and stakeholder audits</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Use generic online survey tools without field validation</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Dossier Verification Trails</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Detailed documentation files matching ISO, GRI, and SASB guidelines</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Provide generic PDF summaries without audit trails</td>
-                  </tr>
-                  <tr>
-                    <td><strong>External Verification Support</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Direct support throughout third-party auditor assurance checks</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Deliver report copy and exit contract before validation audits begin</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+
 
         {/* SECTION 9: FAQS */}
         <section className="section-faqs">
@@ -546,19 +471,13 @@ export default function ServicePage() {
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <section className="final-cinematic-cta">
-          <div className="container" style={{ position: "relative", zIndex: 10, maxWidth: "900px", textAlign: "center" }}>
-            <span className="section-label-glow">SECURE COMPLIANCE</span>
-            <h2 className="cta-headline">Unlock Enterprise Value Through Verified ESG Strategy</h2>
-            <p className="cta-support-p">Let Green Minds India build your corporate ESG disclosures, coordinate third-party audits, and secure sustainability credentials.</p>
-            <div className="cta-buttons-row">
-              <Link href="/contact" className="btn-primary-glow">Schedule Your ESG Audit</Link>
-              <a href="#" className="btn-secondary-outline white-btn"><Download size={16} style={{ marginRight: "8px" }} /> Download Advisory Guide</a>
-            </div>
-          </div>
-          <div className="cta-bg-gradient" />
-        </section>
+        {/* FINAL CTA WITH LEAD FORM */}
+        <ServiceCTA
+          serviceName="ESG Consulting"
+          label="SECURE COMPLIANCE"
+          title="Unlock Enterprise Value Through Verified ESG Strategy"
+          description="Let Green Minds India build your corporate ESG disclosures, coordinate third-party audits, and secure sustainability credentials."
+        />
 
       </main>
 

@@ -7,6 +7,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import BentoShowcase from "../../../components/BentoShowcase";
 import RegulationsShowcase from "../../../components/RegulationsShowcase";
+import ServiceCTA from "../../../components/ServiceCTA";
 import { 
   BarChart3, 
   Database, 
@@ -377,47 +378,7 @@ export default function ServicePage() {
           </div>
         </section>
 
-        {/* SECTION 5: BENEFITS */}
-        <section className="section-benefits">
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">BUSINESS IMPACT</span>
-              <h2 className="section-heading">Strategic Commercial Advantages</h2>
-            </div>
-            <div className="benefits-layout-grid">
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Avoid Customs Penalties</h4>
-                <p>Prevent expensive custom border fines and shipment holds at EU border control terminals.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Retain European Clients</h4>
-                <p>Secure your position as a compliant vendor, keeping European supply contracts intact.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Lower Border Tariffs</h4>
-                <p>Submit actual verified low emissions to reduce border carbon tax adjustments.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>ISO 14064 Compliance</h4>
-                <p>Align calculations with ISO standards to ensure reports stand up to audits.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Competitive Advantage</h4>
-                <p>Offer lower-carbon verified steel or aluminum, outperforming unverified competitors.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Energy Optimization</h4>
-                <p>Tracing fuel parameters reveals furnace inefficiencies, saving on operating costs.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+
 
         {/* SECTION 6: INDUSTRIES CAROUSEL */}
         <section className="section-industries">
@@ -458,43 +419,7 @@ export default function ServicePage() {
 
         <RegulationsShowcase />
 
-        {/* SECTION 8: WHY US (COMPARISON) */}
-        <section className="section-comparison">
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">CREDIBILITY MATRIX</span>
-              <h2 className="section-heading">Green Minds vs Traditional Agencies</h2>
-            </div>
-            <div className="comparison-table-wrapper">
-              <table className="comparison-styled-table">
-                <thead>
-                  <tr>
-                    <th>Advisory Parameters</th>
-                    <th>Green Minds India</th>
-                    <th>Traditional Consultancies</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Engineering and Audit Foundations</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Direct on-site engineering calculations of smelting stack parameters</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Rely on crude EU default values which carry maximum tax rates</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Dossier Verification Trails</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Upload-ready XML templates with completed verified annex data sets</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Provide generic PDF advice without specific filing tables</td>
-                  </tr>
-                  <tr>
-                    <td><strong>External Verification Support</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Liaison support directly with EU-accredited third-party verifiers</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Leave calculations unverified and exit contract early</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+
 
         {/* SECTION 9: FAQS */}
         <section className="section-faqs">
@@ -546,19 +471,13 @@ export default function ServicePage() {
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <section className="final-cinematic-cta">
-          <div className="container" style={{ position: "relative", zIndex: 10, maxWidth: "900px", textAlign: "center" }}>
-            <span className="section-label-glow">SECURE COMPLIANCE</span>
-            <h2 className="cta-headline">Secure Your EU Export Contracts Against Carbon Tariffs</h2>
-            <p className="cta-support-p">Let Green Minds India map your plant boundaries, compute embedded emissions, and compile your quarterly CBAM dossiers.</p>
-            <div className="cta-buttons-row">
-              <Link href="/contact" className="btn-primary-glow">Request a CBAM Assessment</Link>
-              <a href="#" className="btn-secondary-outline white-btn"><Download size={16} style={{ marginRight: "8px" }} /> Download Advisory Guide</a>
-            </div>
-          </div>
-          <div className="cta-bg-gradient" />
-        </section>
+        {/* FINAL CTA WITH LEAD FORM */}
+        <ServiceCTA
+          serviceName="CBAM Advisory"
+          label="SECURE COMPLIANCE"
+          title="Secure Your EU Export Contracts Against Carbon Tariffs"
+          description="Let Green Minds India map your plant boundaries, compute embedded emissions, and compile your quarterly CBAM dossiers."
+        />
 
       </main>
 

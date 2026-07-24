@@ -7,6 +7,7 @@ import Header from "../../../components/Header";
 import Footer from "../../../components/Footer";
 import BentoShowcase from "../../../components/BentoShowcase";
 import RegulationsShowcase from "../../../components/RegulationsShowcase";
+import ServiceCTA from "../../../components/ServiceCTA";
 import { 
   BarChart3, 
   Database, 
@@ -377,47 +378,7 @@ export default function ServicePage() {
           </div>
         </section>
 
-        {/* SECTION 5: BENEFITS */}
-        <section className="section-benefits">
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">BUSINESS IMPACT</span>
-              <h2 className="section-heading">Strategic Commercial Advantages</h2>
-            </div>
-            <div className="benefits-layout-grid">
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Attract ESG Capital</h4>
-                <p>Clean decarbonization roadmaps raise your ranking on ESG indexes, attracting institutional investors.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Reduce Operating Costs</h4>
-                <p>Energy efficiency actions (like boiler upgrades, lighting) cut monthly utility bills.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Satisfy Client Audits</h4>
-                <p>Retain key international buyer contracts by presenting verified Net-Zero reduction dossiers.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Avoid Carbon Taxes</h4>
-                <p>Lowering plant emission intensities reduces border boundary CBAM carbon tax payments.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Lower Lending Rates</h4>
-                <p>Achieving verified emission reduction targets can reduce interest rates on green loans.</p>
-              </div>
-              <div className="benefit-card">
-                <div className="benefit-line-glow" />
-                <h4>Future Compliance</h4>
-                <p>Prepares unlisted suppliers for upcoming mandatory SEBI value chain disclosures.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+
 
         {/* SECTION 6: INDUSTRIES CAROUSEL */}
         <section className="section-industries">
@@ -458,43 +419,7 @@ export default function ServicePage() {
 
         <RegulationsShowcase />
 
-        {/* SECTION 8: WHY US (COMPARISON) */}
-        <section className="section-comparison">
-          <div className="container">
-            <div style={{ textAlign: "center", marginBottom: "60px" }}>
-              <span className="sub-tag-line">CREDIBILITY MATRIX</span>
-              <h2 className="section-heading">Green Minds vs Traditional Agencies</h2>
-            </div>
-            <div className="comparison-table-wrapper">
-              <table className="comparison-styled-table">
-                <thead>
-                  <tr>
-                    <th>Advisory Parameters</th>
-                    <th>Green Minds India</th>
-                    <th>Traditional Consultancies</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Engineering and Audit Foundations</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Abatement cost curves calculated by chemical and mechanical engineers</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Generic suggestions without cost-benefit studies</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Dossier Verification Trails</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Support client throughout the entire external verification audit process</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Deliver report and exit before validation begins</td>
-                  </tr>
-                  <tr>
-                    <td><strong>External Verification Support</strong></td>
-                    <td className="gm-col"><Check size={16} className="icon-green" /> Liaison with verified registries to source certified compliance credits</td>
-                    <td className="trad-col"><X size={16} className="icon-red" /> Recommend voluntary offsets without validity checks</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+
 
         {/* SECTION 9: FAQS */}
         <section className="section-faqs">
@@ -546,19 +471,13 @@ export default function ServicePage() {
           </div>
         </section>
 
-        {/* FINAL CTA */}
-        <section className="final-cinematic-cta">
-          <div className="container" style={{ position: "relative", zIndex: 10, maxWidth: "900px", textAlign: "center" }}>
-            <span className="section-label-glow">SECURE COMPLIANCE</span>
-            <h2 className="cta-headline">Set Science-Based Targets & Build Your Decarbonization Roadmap</h2>
-            <p className="cta-support-p">Let Green Minds India audit your hotspots, evaluate energy options, and construct your Net-Zero strategy.</p>
-            <div className="cta-buttons-row">
-              <Link href="/contact" className="btn-primary-glow">Design Net-Zero Strategy</Link>
-              <a href="#" className="btn-secondary-outline white-btn"><Download size={16} style={{ marginRight: "8px" }} /> Download Advisory Guide</a>
-            </div>
-          </div>
-          <div className="cta-bg-gradient" />
-        </section>
+        {/* FINAL CTA WITH LEAD FORM */}
+        <ServiceCTA
+          serviceName="Net Zero Strategy"
+          label="SECURE COMPLIANCE"
+          title="Set Science-Based Targets & Build Your Decarbonization Roadmap"
+          description="Let Green Minds India audit your hotspots, evaluate energy options, and construct your Net-Zero strategy."
+        />
 
       </main>
 
