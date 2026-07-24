@@ -111,20 +111,34 @@ export default function Header() {
           <nav
             style={{
               display: "none",
+              alignItems: "center",
+              height: "100%",
             }}
             className="desktop-nav"
           >
             <ul
               style={{
                 display: "flex",
+                alignItems: "center",
                 gap: "28px",
                 listStyle: "none",
+                margin: 0,
+                padding: 0,
+                height: "100%",
               }}
             >
               {navItems.map((item) => {
                 if (item.name === "Services") {
                   return (
-                    <li key={item.name} className="nav-item-dropdown-wrapper">
+                    <li
+                      key={item.name}
+                      className="nav-item-dropdown-wrapper"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        height: "100%",
+                      }}
+                    >
                       <div
                         style={{
                           fontSize: "14px",
@@ -132,9 +146,10 @@ export default function Header() {
                           color: "var(--color-primary)",
                           transition: "color 200ms ease",
                           cursor: "pointer",
-                          display: "flex",
+                          display: "inline-flex",
                           alignItems: "center",
-                          gap: "4px"
+                          gap: "4px",
+                          lineHeight: 1,
                         }}
                         className="nav-link dropdown-trigger-btn"
                       >
@@ -166,7 +181,14 @@ export default function Header() {
                   );
                 }
                 return (
-                  <li key={item.name}>
+                  <li
+                    key={item.name}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      height: "100%",
+                    }}
+                  >
                     <Link
                       href={item.href}
                       onClick={(e) => handleScrollTo(e, item.href)}
@@ -175,6 +197,9 @@ export default function Header() {
                         fontWeight: 600,
                         color: "var(--color-primary)",
                         transition: "color 200ms ease",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        lineHeight: 1,
                       }}
                       className="nav-link"
                     >
@@ -396,12 +421,21 @@ export default function Header() {
 
         .nav-item-dropdown-wrapper {
           position: relative;
-          padding-bottom: 12px;
-          margin-bottom: -12px;
+          display: flex;
+          align-items: center;
+          height: 100%;
+        }
+        .nav-item-dropdown-wrapper::after {
+          content: "";
+          position: absolute;
+          top: 100%;
+          left: -10px;
+          right: -10px;
+          height: 16px;
         }
         .dropdown-menu-list {
           position: absolute;
-          top: 100%;
+          top: calc(100% + 6px);
           left: 50%;
           transform: translateX(-50%) translateY(10px);
           background: rgba(255, 255, 255, 0.98);
@@ -434,7 +468,9 @@ export default function Header() {
         .chevron-icon {
           font-size: 8px;
           transition: transform 250ms ease;
-          display: inline-block;
+          display: inline-flex;
+          align-items: center;
+          line-height: 1;
           margin-left: 2px;
         }
         .nav-item-dropdown-wrapper:hover .chevron-icon {
