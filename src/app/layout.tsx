@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Outfit, Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -28,52 +27,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${inter.variable}`} suppressHydrationWarning>
-      <body suppressHydrationWarning>
+    <html lang="en" className={`${outfit.variable} ${inter.variable}`}>
+      <body>
         {children}
-        <Script
-          id="hydration-cleaner"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                const clean = (el) => {
-                  if (el && el.removeAttribute) {
-                    el.removeAttribute('bis_skin_checked');
-                    el.removeAttribute('bis_status');
-                  }
-                };
-                if (typeof document !== 'undefined') {
-                  document.querySelectorAll('[bis_skin_checked], [bis_status]').forEach(clean);
-                  const observer = new MutationObserver((mutations) => {
-                    mutations.forEach((m) => {
-                      if (m.type === 'attributes' && m.target && m.target.removeAttribute) {
-                        m.target.removeAttribute('bis_skin_checked');
-                        m.target.removeAttribute('bis_status');
-                      }
-                      if (m.type === 'childList') {
-                        m.addedNodes.forEach((n) => {
-                          if (n.nodeType === 1) {
-                            clean(n);
-                            if (n.querySelectorAll) {
-                              n.querySelectorAll('[bis_skin_checked], [bis_status]').forEach(clean);
-                            }
-                          }
-                        });
-                      }
-                    });
-                  });
-                  observer.observe(document.documentElement, {
-                    attributes: true,
-                    childList: true,
-                    subtree: true,
-                    attributeFilter: ['bis_skin_checked', 'bis_status']
-                  });
-                }
-              })();
-            `,
-          }}
-        />
       </body>
     </html>
   );

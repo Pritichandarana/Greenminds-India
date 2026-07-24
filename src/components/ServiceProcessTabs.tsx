@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export interface ProcessCard {
@@ -30,6 +30,7 @@ export default function ServiceProcessTabs({
   supportingDescription = "Explore our structured end-to-end service modules, engineered to ensure complete regulatory compliance and commercial advantage.",
   tabs
 }: ServiceProcessTabsProps) {
+  const instanceId = useId();
   const [activeTabId, setActiveTabId] = useState<string>(tabs[0]?.id || "");
 
   const activeTab = tabs.find((t) => t.id === activeTabId) || tabs[0];
@@ -59,15 +60,36 @@ export default function ServiceProcessTabs({
                   onClick={() => setActiveTabId(tab.id)}
                   className={`tab-pill-btn ${isActive ? "active" : ""}`}
                   type="button"
+                  aria-selected={isActive}
+                  role="tab"
                 >
                   {isActive && (
                     <motion.div
-                      layoutId="activeTabPill"
+                      layoutId={`activeTabPill-${instanceId}`}
                       className="active-pill-bg"
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        borderRadius: "9999px",
+                        background: "linear-gradient(135deg, #0f5945 0%, #0b3a2a 100%)",
+                        boxShadow: "0 4px 14px rgba(15, 89, 69, 0.35)",
+                        zIndex: 1
+                      }}
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
-                  <span className="tab-pill-text">{tab.label}</span>
+                  <span
+                    className="tab-pill-text"
+                    style={{
+                      position: "relative",
+                      zIndex: 5,
+                      color: isActive ? "#ffffff" : "#1e293b",
+                      fontWeight: isActive ? 700 : 650,
+                      textShadow: isActive ? "0 1px 2px rgba(0, 0, 0, 0.25)" : "none"
+                    }}
+                  >
+                    {tab.label}
+                  </span>
                 </button>
               );
             })}
@@ -179,9 +201,9 @@ export default function ServiceProcessTabs({
         .tabs-nav-outer {
           display: flex;
           justify-content: center;
-          margin-bottom: 28px;
+          margin-bottom: 32px;
           overflow-x: auto;
-          padding: 4px;
+          padding: 6px 4px;
           -webkit-overflow-scrolling: touch;
         }
 
@@ -191,50 +213,44 @@ export default function ServiceProcessTabs({
           gap: 6px;
           padding: 6px;
           background: #f1f5f9;
-          border: 1px solid #e2e8f0;
+          border: 1px solid #cbd5e1;
           border-radius: 9999px;
           max-width: 100%;
-          box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+          box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
         }
 
         .tab-pill-btn {
           position: relative;
           border: none;
           background: transparent;
-          padding: 10px 20px;
+          padding: 10px 22px;
           border-radius: 9999px;
           font-size: 14px;
-          font-weight: 650;
-          color: #475569;
           cursor: pointer;
           white-space: nowrap;
-          transition: color 200ms ease;
+          transition: all 200ms ease;
           outline: none;
           display: flex;
           align-items: center;
           justify-content: center;
+          user-select: none;
         }
 
-        .tab-pill-btn:hover {
-          color: #0f2112;
+        .tab-pill-btn:not(.active):hover {
+          background: rgba(15, 89, 69, 0.08);
+        }
+
+        .tab-pill-btn:not(.active):hover .tab-pill-text {
+          color: #0f5945 !important;
+        }
+
+        .tab-pill-btn:focus-visible {
+          outline: 2px solid #0f5945;
+          outline-offset: 2px;
         }
 
         .tab-pill-btn.active {
-          color: #ffffff;
-        }
-
-        .active-pill-bg {
-          position: absolute;
-          inset: 0;
-          border-radius: 9999px;
-          background: linear-gradient(135deg, #0f5945 0%, #0b3a2a 100%);
-          box-shadow: 0 4px 14px rgba(15, 89, 69, 0.3);
-          z-index: 1;
-        }
-
-        .tab-pill-text {
-          position: relative;
-          z-index: 2;
+          background: #0f5945; /* Fallback for browsers / SSR */
         }
 
         /* Content Card */
