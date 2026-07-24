@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AboutStory from "@/components/AboutStory";
@@ -312,7 +313,7 @@ export default function AboutPage() {
                   >
                     Our Journey
                   </a>
-                  <a
+                  <Link
                     href="/#services"
                     className="btn"
                     style={{
@@ -324,12 +325,13 @@ export default function AboutPage() {
                       fontWeight: 700,
                       display: "inline-flex",
                       alignItems: "center",
-                      gap: "8px"
+                      gap: "8px",
+                      fontSize: "14.5px"
                     }}
                   >
                     Explore Services
                     <ArrowRight size={14} />
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -673,7 +675,7 @@ export default function AboutPage() {
                         Our Vision
                       </h3>
                       <p style={{ fontSize: "14.5px", lineHeight: 1.6, color: "var(--color-muted-text)", margin: 0 }}>
-                        To be India's leading boutique sustainability consulting firm, bridging the gap between GPCB compliance governance and global decarbonization frameworks (like CBAM, Race to Zero, and GRI).
+                        To be India&apos;s leading boutique sustainability consulting firm, bridging the gap between GPCB compliance governance and global decarbonization frameworks (like CBAM, Race to Zero, and GRI).
                       </p>
                     </div>
 
@@ -748,7 +750,7 @@ export default function AboutPage() {
                   margin: 0
                 }}
               >
-                "We don't just help businesses meet regulations—we help them build a sustainable competitive advantage."
+                &quot;We don&apos;t just help businesses meet regulations—we help them build a sustainable competitive advantage.&quot;
               </p>
               
               {/* Animated Gradient Line beneath card */}
@@ -775,7 +777,7 @@ export default function AboutPage() {
               <div className="phil-left" style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: "24px" }}>
                 <span style={{ fontSize: "12px", fontWeight: 750, color: "var(--color-secondary)", textTransform: "uppercase", letterSpacing: "2px" }}>Company Philosophy</span>
                 <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontFamily: "'Outfit', sans-serif", fontWeight: 800, color: "var(--color-primary)", lineHeight: 1.2, margin: 0 }}>
-                  "Compliance is not just a regulatory hurdle—it is a launchpad for international competitiveness."
+                  &quot;Compliance is not just a regulatory hurdle—it is a launchpad for international competitiveness.&quot;
                 </h2>
                 <p style={{ fontSize: "15px", lineHeight: 1.6, color: "var(--color-muted-text)", margin: 0, fontWeight: 500 }}>
                   We believe that Indian manufacturers, casting foundries, and chemical corporations hold immense potential to scale internationally. Our philosophy is built on auditing emissions transparently and documenting ESG frameworks accurately, ensuring that our client base is always audit-ready and aligned with global environmental regulations.

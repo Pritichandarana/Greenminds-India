@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import { Flame, Car, Wheat, RefreshCw, Info, HelpCircle } from "lucide-react";
 import gsap from "gsap";
@@ -38,57 +38,29 @@ export default function Calculator() {
   const [fuelType, setFuelType] = useState<string>("petrol");
   const [flights, setFlights] = useState<number>(10);
 
-  // Calculated emissions in kg CO2e
-  const [emissions, setEmissions] = useState({
-    co2: 0,
-    ch4: 0,
-    n2o: 0,
-    total: 0
-  });
+  // Calculate emissions dynamically with useMemo
+  const emissions = useMemo(() => {
+    const totalAg = (cropArea * 150) + (fertilizer * 5.8) + (livestock * 2.5 * 30);
+    const totalEn = (electricity * 0.82) + (naturalGas * 1.9) + (coal * 2.4);
 
-  // Re-calculate when inputs change
-  useEffect(() => {
-    let totalAg = 0;
-    let totalEn = 0;
-    let totalTr = 0;
-
-    // 1. Agriculture Calculations
-    // Crop area base: 150 kg per acre
-    // Nitrogen fertilizer: 5.8 kg CO2e per kg
-    // Livestock enteric fermentation: 2.5 kg CO2e per head per day (multiplied by 30 days for monthly baseline)
-    totalAg = (cropArea * 150) + (fertilizer * 5.8) + (livestock * 2.5 * 30);
-
-    // 2. Energy Calculations (Monthly)
-    // Electricity (India factor): 0.82 kg per kWh
-    // Natural Gas: 1.9 kg per m3
-    // Coal: 2.4 kg per kg
-    totalEn = (electricity * 0.82) + (naturalGas * 1.9) + (coal * 2.4);
-
-    // 3. Transportation Calculations (Annualized monthly)
-    // Petrol: 2.31 kg CO2/L. Assume 12 km/L -> 0.19 kg/km
-    // Diesel: 2.68 kg CO2/L. Assume 15 km/L -> 0.18 kg/km
-    // CNG: 1.90 kg CO2/kg. Assume 20 km/kg -> 0.095 kg/km
-    // Electric: 0.45 kg CO2/kWh grid. Assume 6 km/kWh -> 0.075 kg/km
     let kmFactor = 0.19;
     if (fuelType === "diesel") kmFactor = 0.18;
     else if (fuelType === "cng") kmFactor = 0.095;
     else if (fuelType === "electric") kmFactor = 0.075;
 
-    // Flight hours: 150 kg CO2e per hour
-    totalTr = (distance * kmFactor) + (flights * 150);
+    const totalTr = (distance * kmFactor) + (flights * 150);
 
-    // Distribute into gases based on source profiles
-    let agCO2 = totalAg * 0.20;
-    let agCH4 = totalAg * 0.45;
-    let agN2O = totalAg * 0.35;
+    const agCO2 = totalAg * 0.20;
+    const agCH4 = totalAg * 0.45;
+    const agN2O = totalAg * 0.35;
 
-    let enCO2 = totalEn * 0.95;
-    let enCH4 = totalEn * 0.04;
-    let enN2O = totalEn * 0.01;
+    const enCO2 = totalEn * 0.95;
+    const enCH4 = totalEn * 0.04;
+    const enN2O = totalEn * 0.01;
 
-    let trCO2 = totalTr * 0.98;
-    let trCH4 = totalTr * 0.01;
-    let trN2O = totalTr * 0.01;
+    const trCO2 = totalTr * 0.98;
+    const trCH4 = totalTr * 0.01;
+    const trN2O = totalTr * 0.01;
 
     let co2 = 0;
     let ch4 = 0;
@@ -110,12 +82,12 @@ export default function Calculator() {
 
     const total = co2 + ch4 + n2o;
 
-    setEmissions({
+    return {
       co2: Math.round(co2),
       ch4: Math.round(ch4),
       n2o: Math.round(n2o),
       total: Math.round(total)
-    });
+    };
   }, [
     activeTab,
     cropArea,
@@ -641,7 +613,7 @@ export default function Calculator() {
             >
               <Info size={18} style={{ flexShrink: 0, marginTop: "1px" }} />
               <div>
-                This baseline calculation conforms to the Greenhouse Gas Protocol Corporate Standard, matching SEBI's BRSR and CBAM compliance metrics.
+                This baseline calculation conforms to the Greenhouse Gas Protocol Corporate Standard, matching SEBI&apos;s BRSR and CBAM compliance metrics.
               </div>
             </div>
           </div>

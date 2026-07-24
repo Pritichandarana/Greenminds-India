@@ -50,7 +50,7 @@ export default function ServicesSection() {
   ];
 
   useGSAP(() => {
-    let mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
     mm.add("(min-width: 992px)", () => {
       const scrollWidth = containerRef.current?.scrollWidth || 0;

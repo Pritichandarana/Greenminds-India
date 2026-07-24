@@ -8,6 +8,8 @@ import Footer from "../../../components/Footer";
 import BentoShowcase from "../../../components/BentoShowcase";
 import RegulationsShowcase from "../../../components/RegulationsShowcase";
 import ServiceCTA from "../../../components/ServiceCTA";
+import ServiceProcessTabs from "../../../components/ServiceProcessTabs";
+import { SERVICE_PROCESS_DATA } from "../../../lib/data/serviceProcessData";
 import { 
   BarChart3, 
   Database, 
@@ -168,13 +170,13 @@ export default function ServicePage() {
                 <span className="sub-tag-line">REGULATORY & TRADE FORESIGHT</span>
                 <h2 className="section-heading">Why CBAM Reporting is Mandatory for Metal & Chemical Exporters</h2>
                 <div className="editorial-paragraphs">
-                  <p>The European Union's Carbon Border Adjustment Mechanism (CBAM) imposes carbon boundary taxes on carbon-intensive imports. Exporters must calculate and submit verified embedded carbon intensities to continue shipping to European clients.</p>
+                  <p>The European Union&apos;s Carbon Border Adjustment Mechanism (CBAM) imposes carbon boundary taxes on carbon-intensive imports. Exporters must calculate and submit verified embedded carbon intensities to continue shipping to European clients.</p>
                   <p>Failing to report actual plant emissions results in customs holds, contract cancellations, and steep default border boundary tax penalties. We build verified, audit-ready calculations that match EU templates.</p>
                 </div>
 
                 <div className="why-highlight-card">
                   <div className="highlight-line" />
-                  <p className="highlight-text">"Exporters who implement plant-level carbon measurements early protect their supply contracts from EU tariff boundary penalties."</p>
+                  <p className="highlight-text">&quot;Exporters who implement plant-level carbon measurements early protect their supply contracts from EU tariff boundary penalties.&quot;</p>
                 </div>
               </div>
 
@@ -240,6 +242,12 @@ export default function ServicePage() {
             </div>
           </div>
         </section>
+
+        {/* SERVICE PROCESS TABS SECTION */}
+        <ServiceProcessTabs
+          serviceName={SERVICE_PROCESS_DATA["cbam-advisory"].serviceName}
+          tabs={SERVICE_PROCESS_DATA["cbam-advisory"].tabs}
+        />
 
         <BentoShowcase
           title={

@@ -27,22 +27,29 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   const bottomPanelRef = useRef<HTMLDivElement>(null);
 
   const [count, setCount] = useState(0);
-  const [statusMessage, setStatusMessage] = useState("ANALYZING ESG METRICS...");
-  const [particles, setParticles] = useState<Particle[]>([]);
-
-  // 1. Generate slow-drifting soft green pollen/spore particles
-  useEffect(() => {
-    const tempParticles: Particle[] = Array.from({ length: 15 }).map((_, i) => ({
+  const [particles, setParticles] = useState<Particle[]>(() =>
+    Array.from({ length: 15 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
-      size: Math.random() * 5 + 3, // slightly larger, soft spores
+      size: Math.random() * 5 + 3,
       speedX: (Math.random() - 0.5) * 0.015,
       speedY: (Math.random() - 0.5) * 0.015,
-      opacity: Math.random() * 0.15 + 0.05, // very subtle and translucent
-    }));
-    setParticles(tempParticles);
+      opacity: Math.random() * 0.15 + 0.05,
+    }))
+  );
 
+  const statusMessage =
+    count < 25
+      ? "MEASURING CARBON FOOTPRINTS..."
+      : count < 50
+      ? "EVALUATING DECARBONIZATION PATHWAYS..."
+      : count < 75
+      ? "CALCULATING BRSR COMPLIANCE METRICS..."
+      : "NURTURING SUSTAINABLE INTELLIGENCE...";
+
+  // 1. Particle animation loop
+  useEffect(() => {
     let animationFrameId: number;
     const updateParticles = () => {
       setParticles((prev) =>
@@ -62,47 +69,6 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     updateParticles();
     return () => cancelAnimationFrame(animationFrameId);
   }, []);
-
-  // 2. Mouse inertia for a gentle wind sway effect on content
-  const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseRef.current.targetX = (e.clientX / window.innerWidth - 0.5) * 10;
-      mouseRef.current.targetY = (e.clientY / window.innerHeight - 0.5) * 10;
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-
-    let frameId: number;
-    const lerpMouse = () => {
-      mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.04;
-      mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.04;
-
-      if (contentRef.current) {
-        contentRef.current.style.transform = `translate(${mouseRef.current.x}px, ${mouseRef.current.y}px)`;
-      }
-
-      frameId = requestAnimationFrame(lerpMouse);
-    };
-    lerpMouse();
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(frameId);
-    };
-  }, []);
-
-  // 3. Environmental Consultation Phases
-  useEffect(() => {
-    if (count < 25) {
-      setStatusMessage("MEASURING CARBON FOOTPRINTS...");
-    } else if (count < 50) {
-      setStatusMessage("EVALUATING DECARBONIZATION PATHWAYS...");
-    } else if (count < 75) {
-      setStatusMessage("CALCULATING BRSR COMPLIANCE METRICS...");
-    } else {
-      setStatusMessage("NURTURING SUSTAINABLE INTELLIGENCE...");
-    }
-  }, [count]);
 
   // 4. GSAP Loader Animation Sequence
   useGSAP(() => {

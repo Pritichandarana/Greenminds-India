@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, CheckCircle2, Send, ArrowRight } from "lucide-react";
+import { Download, CheckCircle2, ArrowRight } from "lucide-react";
 import { submitEnquiryAction } from "@/lib/actions/public";
 
 interface ServiceCTAProps {

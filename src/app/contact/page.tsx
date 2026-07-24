@@ -153,7 +153,7 @@ export default function ContactPage() {
               <span className="pill-label">CONTACT GREEN MINDS</span>
 
               <h1 className="ch-h1">
-                Let's Build a More<br />
+                Let&apos;s Build a More<br />
                 <span className="gradient-heading">Sustainable Business</span><br />
                 Together
               </h1>
@@ -374,7 +374,7 @@ export default function ContactPage() {
             <div style={{ textAlign: "center", marginBottom: "60px" }}>
               <span className="sub-label">WHY CHOOSE US</span>
               <h2 className="section-h2">Why 250+ Businesses Trust Green Minds</h2>
-              <p className="section-sub-p">India's leading ESG and environmental compliance consultancy — combining technical depth, global framework expertise, and on-ground execution.</p>
+              <p className="section-sub-p">India&apos;s leading ESG and environmental compliance consultancy — combining technical depth, global framework expertise, and on-ground execution.</p>
             </div>
             <div className="why-grid">
               {whyUs.map((w, idx) => (
@@ -429,7 +429,7 @@ export default function ContactPage() {
             <div style={{ textAlign: "center", marginBottom: "60px" }}>
               <span className="sub-label">SECTOR COVERAGE</span>
               <h2 className="section-h2">Industries We Support</h2>
-              <p className="section-sub-p">Specialized ESG and environmental compliance expertise across India's most regulated and export-intensive industrial sectors.</p>
+              <p className="section-sub-p">Specialized ESG and environmental compliance expertise across India&apos;s most regulated and export-intensive industrial sectors.</p>
             </div>
 
             <div className="industry-tabs-row">

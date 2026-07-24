@@ -159,13 +159,16 @@ export default function RichTextEditor({
         <span className="adm-rte-divider" aria-hidden />
         {btn("Add link", <LinkIcon size={15} />, setLink, editor.isActive("link"))}
         {btn("Remove link", <Unlink size={15} />, () => editor.chain().focus().unsetLink().run(), false, !editor.isActive("link"))}
-        {btn(
-          "Insert image",
-          uploading ? <Loader2 size={15} className="adm-spin" /> : <ImageIcon size={15} />,
-          () => fileInputRef.current?.click(),
-          false,
-          uploading
-        )}
+        <button
+          type="button"
+          className="adm-rte-btn"
+          onClick={triggerFileSelect}
+          aria-label="Insert image"
+          title="Insert image"
+          disabled={uploading}
+        >
+          {uploading ? <Loader2 size={15} className="adm-spin" /> : <ImageIcon size={15} />}
+        </button>
         <span className="adm-rte-divider" aria-hidden />
         {btn("Undo", <Undo2 size={15} />, () => editor.chain().focus().undo().run(), false, !editor.can().undo())}
         {btn("Redo", <Redo2 size={15} />, () => editor.chain().focus().redo().run(), false, !editor.can().redo())}

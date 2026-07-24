@@ -8,6 +8,8 @@ import Footer from "../../../components/Footer";
 import BentoShowcase from "../../../components/BentoShowcase";
 import RegulationsShowcase from "../../../components/RegulationsShowcase";
 import ServiceCTA from "../../../components/ServiceCTA";
+import ServiceProcessTabs from "../../../components/ServiceProcessTabs";
+import { SERVICE_PROCESS_DATA } from "../../../lib/data/serviceProcessData";
 import { 
   BarChart3, 
   Database, 
@@ -174,7 +176,7 @@ export default function ServicePage() {
 
                 <div className="why-highlight-card">
                   <div className="highlight-line" />
-                  <p className="highlight-text">"A verified Net-Zero roadmap sets science-based targets while identifying energy savings that drop operating overheads."</p>
+                  <p className="highlight-text">&quot;Setting Science-Based Targets (SBTi) converts Net-Zero promises into actionable emission reductions.&quot;</p>
                 </div>
               </div>
 
@@ -240,6 +242,12 @@ export default function ServicePage() {
             </div>
           </div>
         </section>
+
+        {/* SERVICE PROCESS TABS SECTION */}
+        <ServiceProcessTabs
+          serviceName={SERVICE_PROCESS_DATA["net-zero-strategy"].serviceName}
+          tabs={SERVICE_PROCESS_DATA["net-zero-strategy"].tabs}
+        />
 
         <BentoShowcase
           title={

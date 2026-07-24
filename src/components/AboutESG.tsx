@@ -124,7 +124,7 @@ export default function AboutESG() {
                 Industrial operating licenses and global export readiness require verifiable environmental strategy. At Green Minds India, we audit carbon intensities (Scope 1, 2, and 3), verify product lifecycle impacts (LCA), and secure GPCB Consent to Establish (CTE) and Consent to Operate (CTO) approvals.
               </p>
               <p>
-                By establishing robust governance and clean compliance logs, we help foundries, chemical plants, and exporters mitigate border tax adjustments (like EU's CBAM), clear SEBI BRSR Core audits, and boost supplier scores on global platforms like EcoVadis.
+                By establishing robust governance and clean compliance logs, we help foundries, chemical plants, and exporters mitigate border tax adjustments (like EU&apos;s CBAM), clear SEBI BRSR Core audits, and boost supplier scores on global platforms like EcoVadis.
               </p>
               <p style={{ fontWeight: 500, color: "var(--color-primary)" }}>
                 Our engineering and regulatory experts deliver auditable metrics that transform environmental liabilities into long-term commercial advantages.

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -266,7 +266,7 @@ export default function ThreeHero() {
 
     // 8. Responsive resizing observer
     const resizeObserver = new ResizeObserver((entries) => {
-      for (let entry of entries) {
+      for (const entry of entries) {
         const w = entry.contentRect.width || 500;
         const h = entry.contentRect.height || 500;
         camera.aspect = w / h;
@@ -278,7 +278,7 @@ export default function ThreeHero() {
 
     // 9. WebGL Render loop
     let animationFrameId: number;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);

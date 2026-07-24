@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -241,7 +241,7 @@ export default function ThreeGlobe() {
 
     // 10. Responsive observer
     const resizeObserver = new ResizeObserver((entries) => {
-      for (let entry of entries) {
+      for (const entry of entries) {
         const w = entry.contentRect.width || 450;
         const h = entry.contentRect.height || 450;
         camera.aspect = w / h;

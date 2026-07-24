@@ -8,6 +8,8 @@ import Footer from "../../../components/Footer";
 import BentoShowcase from "../../../components/BentoShowcase";
 import RegulationsShowcase from "../../../components/RegulationsShowcase";
 import ServiceCTA from "../../../components/ServiceCTA";
+import ServiceProcessTabs from "../../../components/ServiceProcessTabs";
+import { SERVICE_PROCESS_DATA } from "../../../lib/data/serviceProcessData";
 import { 
   BarChart3, 
   Database, 
@@ -174,7 +176,7 @@ export default function ServicePage() {
 
                 <div className="why-highlight-card">
                   <div className="highlight-line" />
-                  <p className="highlight-text">"A robust ESG strategy shifts corporate governance from reactive legal compliance to proactive investor alignment, opening access to lower-cost sustainability bonds."</p>
+                  <p className="highlight-text">&quot;A robust ESG strategy shifts corporate governance from reactive legal compliance to proactive investor alignment, opening access to lower-cost sustainability bonds.&quot;</p>
                 </div>
               </div>
 
@@ -240,6 +242,12 @@ export default function ServicePage() {
             </div>
           </div>
         </section>
+
+        {/* SERVICE PROCESS TABS SECTION */}
+        <ServiceProcessTabs
+          serviceName={SERVICE_PROCESS_DATA["esg-consulting"].serviceName}
+          tabs={SERVICE_PROCESS_DATA["esg-consulting"].tabs}
+        />
 
         <BentoShowcase
           title={

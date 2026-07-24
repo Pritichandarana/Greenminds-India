@@ -8,24 +8,26 @@ import Footer from "../../../components/Footer";
 import BentoShowcase from "../../../components/BentoShowcase";
 import RegulationsShowcase from "../../../components/RegulationsShowcase";
 import ServiceCTA from "../../../components/ServiceCTA";
-import { 
-  BarChart3, 
-  Database, 
-  Globe, 
-  Leaf, 
-  ArrowRight, 
-  Check, 
-  X, 
-  HelpCircle, 
-  Download, 
-  Calculator, 
-  ShieldCheck, 
-  FileSpreadsheet, 
-  LineChart, 
-  Zap, 
-  CheckCircle2, 
-  ChevronRight, 
-  Award 
+import ServiceProcessTabs from "../../../components/ServiceProcessTabs";
+import { SERVICE_PROCESS_DATA } from "../../../lib/data/serviceProcessData";
+import {
+  BarChart3,
+  Database,
+  Globe,
+  Leaf,
+  ArrowRight,
+  Check,
+  X,
+  HelpCircle,
+  Download,
+  Calculator,
+  ShieldCheck,
+  FileSpreadsheet,
+  LineChart,
+  Zap,
+  CheckCircle2,
+  ChevronRight,
+  Award
 } from "lucide-react";
 
 export default function CarbonFootprintPage() {
@@ -128,21 +130,21 @@ export default function CarbonFootprintPage() {
       <Header />
 
       <main style={{ background: "#ffffff", paddingTop: "88px" }}>
-        
+
         {/* CINEMATIC HERO SECTION */}
         <section className="service-hero">
           <div className="container">
             <div className="hero-split-grid">
-              
+
               {/* Left Column: Heading and Value hooks */}
               <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: "24px" }}>
                 <span className="section-label-glow">CARBON FOOTPRINT ASSESSMENT</span>
-                
+
                 <h1 className="hero-editorial-h1">
-                  Measure. Understand. Reduce. <br />
+                  Measure. Understand. Reduce.
                   Your <span className="gradient-heading">Carbon Impact</span> Starts Here.
                 </h1>
-                
+
                 <p className="hero-editorial-p">
                   Accurately compute Scope 1, Scope 2, and Scope 3 greenhouse gas footprints. Green Minds India builds audit-ready carbon inventories aligned with ISO 14064 and GHG Protocol, securing compliance clearance, investor backing, and export market access.
                 </p>
@@ -167,9 +169,9 @@ export default function CarbonFootprintPage() {
               {/* Right Column: Premium Image with Floating Glass Cards */}
               <div className="hero-visual-wrapper">
                 <div className="hero-main-image-container">
-                  <Image 
-                    src="/images/carbon_dashboard_hero.png" 
-                    alt="Carbon dashboard and sustainable control room visual composition" 
+                  <Image
+                    src="/images/carbon_dashboard_hero.png"
+                    alt="Carbon dashboard and sustainable control room visual composition"
                     fill
                     priority
                     style={{ objectFit: "cover", borderRadius: "24px" }}
@@ -213,7 +215,7 @@ export default function CarbonFootprintPage() {
         <section className="section-why-matters">
           <div className="container">
             <div className="why-matters-split-grid">
-              
+
               {/* Storytelling Text */}
               <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: "24px" }}>
                 <span className="sub-tag-line">REGULATORY & TRADE FORESIGHT</span>
@@ -229,9 +231,7 @@ export default function CarbonFootprintPage() {
 
                 <div className="why-highlight-card">
                   <div className="highlight-line" />
-                  <p className="highlight-text">
-                    "Under the EU's CBAM regulation, default emission factors are being replaced by verified plant-level actual metrics. Exporters failing to establish verification faces border boundary tariff penalties."
-                  </p>
+                  <p className="highlight-text">&quot;Accurate GHG Scope 1, 2, and 3 calculations are essential to defend against export border tariffs and fulfill SEBI compliance.&quot;</p>
                 </div>
               </div>
 
@@ -242,8 +242,8 @@ export default function CarbonFootprintPage() {
 
                 <div className="infographic-row-toggle">
                   {[1, 2, 3].map((num) => (
-                    <button 
-                      key={num} 
+                    <button
+                      key={num}
                       className={`infographic-btn ${activeScopeInfographic === num ? "active" : ""}`}
                       onClick={() => setActiveScopeInfographic(num)}
                     >
@@ -302,6 +302,12 @@ export default function CarbonFootprintPage() {
           </div>
         </section>
 
+        {/* SERVICE PROCESS TABS SECTION */}
+        <ServiceProcessTabs
+          serviceName={SERVICE_PROCESS_DATA["carbon-footprint-assessment"].serviceName}
+          tabs={SERVICE_PROCESS_DATA["carbon-footprint-assessment"].tabs}
+        />
+
         <BentoShowcase
           subTag="BENTO SCOPE DETAILS"
           description="Our carbon accounting assessments cover all compliance modules from preliminary physical audits to final Net-Zero roadmaps."
@@ -355,7 +361,7 @@ export default function CarbonFootprintPage() {
         {/* SECTION 3: ASSESSMENT METHODOLOGY - TIMELINE */}
         <section className="section-timeline">
           <div className="container">
-            
+
             <div style={{ textAlign: "center", marginBottom: "60px" }}>
               <span className="sub-tag-line">OUR PROCESS</span>
               <h2 className="section-heading">Our Carbon Audit Methodology</h2>
@@ -366,8 +372,8 @@ export default function CarbonFootprintPage() {
 
             <div className="timeline-horizontal-flow">
               <div className="timeline-line-track">
-                <div 
-                  className="timeline-line-progress" 
+                <div
+                  className="timeline-line-progress"
                   style={{ width: `${(activeTimelineStep / (timelineSteps.length - 1)) * 100}%` }}
                 />
               </div>
@@ -403,7 +409,7 @@ export default function CarbonFootprintPage() {
         {/* SECTION 4: INTERACTIVE CARBON DASHBOARD MOCKUP */}
         <section className="section-dashboard-mockup">
           <div className="container">
-            
+
             <div style={{ textAlign: "center", marginBottom: "60px" }}>
               <span className="sub-tag-line">SOFTWARE MOCKUP</span>
               <h2 className="section-heading">Enterprise Carbon Reporting Interface</h2>
@@ -413,7 +419,7 @@ export default function CarbonFootprintPage() {
             </div>
 
             <div className="mockup-window">
-              
+
               {/* Mockup Header/Tab bar */}
               <div className="mockup-header-bar">
                 <div className="mac-buttons">
@@ -425,20 +431,20 @@ export default function CarbonFootprintPage() {
                   dashboard.greenmindsindia.com/emissions-portal
                 </div>
                 <div className="facility-toggles-row">
-                  <button 
-                    onClick={() => setDashboardFacility("all")} 
+                  <button
+                    onClick={() => setDashboardFacility("all")}
                     className={`facility-toggle-btn ${dashboardFacility === "all" ? "active" : ""}`}
                   >
                     All Facilities
                   </button>
-                  <button 
-                    onClick={() => setDashboardFacility("plantA")} 
+                  <button
+                    onClick={() => setDashboardFacility("plantA")}
                     className={`facility-toggle-btn ${dashboardFacility === "plantA" ? "active" : ""}`}
                   >
                     Foundry Plant A
                   </button>
-                  <button 
-                    onClick={() => setDashboardFacility("plantB")} 
+                  <button
+                    onClick={() => setDashboardFacility("plantB")}
                     className={`facility-toggle-btn ${dashboardFacility === "plantB" ? "active" : ""}`}
                   >
                     Chemical Plant B
@@ -448,7 +454,7 @@ export default function CarbonFootprintPage() {
 
               {/* Mockup Body Content */}
               <div className="mockup-body-inner">
-                
+
                 {/* Stats row */}
                 <div className="mockup-stats-grid">
                   <div className="mockup-stat-box">
@@ -524,12 +530,12 @@ export default function CarbonFootprintPage() {
         {/* SECTION 6: INDUSTRIES WE HELP */}
         <section className="section-industries">
           <div className="container">
-            
+
             <div style={{ textAlign: "center", marginBottom: "60px" }}>
               <span className="sub-tag-line">SECTOR EXPERIENCE</span>
               <h2 className="section-heading">Tailored Solutions for Decarbonization</h2>
               <p style={{ maxWidth: "600px", margin: "16px auto 0", color: "var(--color-muted-text)" }}>
-                We don't offer generic advice. We customize our carbon audits to address specific industry engineering parameters.
+                We don&apos;t offer generic advice. We customize our carbon audits to address specific industry engineering parameters.
               </p>
             </div>
 
@@ -537,7 +543,7 @@ export default function CarbonFootprintPage() {
               <div className="carousel-control-row">
                 <div className="slide-indicators">
                   {industries.map((_, idx) => (
-                    <button 
+                    <button
                       key={idx}
                       onClick={() => setActiveIndustrySlide(idx)}
                       className={`indicator-dot ${activeIndustrySlide === idx ? "active" : ""}`}
@@ -549,8 +555,8 @@ export default function CarbonFootprintPage() {
               <div className="carousel-display-box">
                 <div className="industry-slide-grid">
                   <div className="industry-image-panel">
-                    <Image 
-                      src={industries[activeIndustrySlide].image} 
+                    <Image
+                      src={industries[activeIndustrySlide].image}
                       alt={industries[activeIndustrySlide].name}
                       fill
                       style={{ objectFit: "cover", borderRadius: "16px" }}
@@ -559,7 +565,7 @@ export default function CarbonFootprintPage() {
                   <div className="industry-text-panel">
                     <span className="industry-count-tag">SECTOR 0{activeIndustrySlide + 1}</span>
                     <h3>{industries[activeIndustrySlide].name}</h3>
-                    
+
                     <div className="challenge-block">
                       <strong>Sector Hurdle:</strong>
                       <p>{industries[activeIndustrySlide].challenge}</p>
@@ -588,7 +594,7 @@ export default function CarbonFootprintPage() {
         {/* SECTION 9: FAQS */}
         <section className="section-faqs">
           <div className="container" style={{ maxWidth: "800px" }}>
-            
+
             <div style={{ textAlign: "center", marginBottom: "60px" }}>
               <span className="sub-tag-line">FAQ</span>
               <h2 className="section-heading">Carbon Accounting Frequently Asked Questions</h2>
@@ -599,8 +605,8 @@ export default function CarbonFootprintPage() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               {faqs.map((faq, idx) => (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="faq-accordion-item-service"
                   style={{
                     background: "rgba(255,255,255,0.7)",
@@ -629,9 +635,9 @@ export default function CarbonFootprintPage() {
                     <span style={{ fontSize: "16px", fontWeight: 750, color: "var(--color-primary)", fontFamily: "'Outfit', sans-serif" }}>
                       {faq.q}
                     </span>
-                    <span style={{ 
-                      fontSize: "20px", 
-                      fontWeight: 300, 
+                    <span style={{
+                      fontSize: "20px",
+                      fontWeight: 300,
                       color: "var(--color-secondary)",
                       transform: activeFaqIndex === idx ? "rotate(45deg)" : "rotate(0deg)",
                       transition: "transform 250ms ease",
@@ -640,7 +646,7 @@ export default function CarbonFootprintPage() {
                       +
                     </span>
                   </button>
-                  
+
                   <div style={{
                     maxHeight: activeFaqIndex === idx ? "400px" : "0px",
                     opacity: activeFaqIndex === idx ? 1 : 0,
@@ -661,14 +667,14 @@ export default function CarbonFootprintPage() {
         {/* SECTION 10: RELATED SERVICES */}
         <section className="section-related">
           <div className="container">
-            
+
             <div style={{ textAlign: "center", marginBottom: "60px" }}>
               <span className="sub-tag-line">CORE OFFERINGS</span>
               <h2 className="section-heading">Explore Related Advisory Services</h2>
             </div>
 
             <div className="related-cards-grid">
-              
+
               <div className="related-service-card">
                 <h4>ESG Consulting</h4>
                 <p>Materiality assessment, corporate ESG disclosures (GRI, SASB), and sustainability ratings improvement.</p>

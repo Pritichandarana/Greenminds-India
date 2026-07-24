@@ -49,8 +49,9 @@ export async function loginAction(
     try {
       user = await db.adminUser.findUnique({ where: { email } });
       console.log("[AUTH_DIAGNOSTIC] Prisma AdminUser query executed. Admin user found:", Boolean(user));
-    } catch (dbErr: any) {
-      console.error("[AUTH_DIAGNOSTIC] Database connection / query error during AdminUser lookup:", dbErr.message);
+    } catch (dbErr: unknown) {
+      const err = dbErr as Error;
+      console.error("[AUTH_DIAGNOSTIC] Database connection / query error during AdminUser lookup:", err.message);
       return {
         ok: false,
         message: "Unable to sign in right now. Please try again.",
@@ -82,7 +83,7 @@ export async function loginAction(
             lockedUntil: lock ? new Date(Date.now() + LOCK_MINUTES * 60 * 1000) : null,
           },
         })
-        .catch((err) => console.error("[AUTH_DIAGNOSTIC] Failed to update failedAttempts:", err.message));
+        .catch((err: Error) => console.error("[AUTH_DIAGNOSTIC] Failed to update failedAttempts:", err.message));
 
       if (lock) {
         await audit({
@@ -92,7 +93,7 @@ export async function loginAction(
           entity: "AdminUser",
           entityId: user.id,
           detail: `Account locked for ${LOCK_MINUTES} minutes after repeated failures`,
-        }).catch((err) => console.error("[AUTH_DIAGNOSTIC] Failed to audit lock:", err.message));
+        }).catch((err: Error) => console.error("[AUTH_DIAGNOSTIC] Failed to audit lock:", err.message));
       }
       return genericError;
     }
@@ -102,15 +103,16 @@ export async function loginAction(
         where: { id: user.id },
         data: { failedAttempts: 0, lockedUntil: null },
       })
-      .catch((err) => console.error("[AUTH_DIAGNOSTIC] Failed to reset failedAttempts:", err.message));
+      .catch((err: Error) => console.error("[AUTH_DIAGNOSTIC] Failed to reset failedAttempts:", err.message));
 
     await pruneExpiredSessions().catch(() => undefined);
 
     try {
       await createSession(user.id);
       console.log("[AUTH_DIAGNOSTIC] Session creation succeeded.");
-    } catch (sessionErr: any) {
-      console.error("[AUTH_DIAGNOSTIC] Session creation failed:", sessionErr.message);
+    } catch (sessionErr: unknown) {
+      const err = sessionErr as Error;
+      console.error("[AUTH_DIAGNOSTIC] Session creation failed:", err.message);
       return {
         ok: false,
         message: "Unable to sign in right now. Please try again.",
@@ -123,11 +125,12 @@ export async function loginAction(
       action: "LOGIN",
       entity: "AdminUser",
       entityId: user.id,
-    }).catch((err) => console.error("[AUTH_DIAGNOSTIC] Audit log failed:", err.message));
+    }).catch((err: Error) => console.error("[AUTH_DIAGNOSTIC] Audit log failed:", err.message));
 
     redirect("/admin");
-  } catch (error: any) {
-    if (error?.message === "NEXT_REDIRECT" || error?.digest?.startsWith("NEXT_REDIRECT")) {
+  } catch (error: unknown) {
+    const err = error as { message?: string; digest?: string };
+    if (err?.message === "NEXT_REDIRECT" || err?.digest?.startsWith("NEXT_REDIRECT")) {
       throw error;
     }
     console.error("[AUTH_ERROR] Unhandled exception in loginAction:", error);
